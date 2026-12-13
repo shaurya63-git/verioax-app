@@ -4,48 +4,61 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Verioax privacy policy</title>
-  <style>
-    body { margin: 0; background: #0B1220; color: #E6EDF7; font-family: system-ui, sans-serif; line-height: 1.6; }
-    main { max-width: 720px; margin: 0 auto; padding: 32px 20px; }
-    h1, h2 { line-height: 1.25; } p, li { color: #CBD5E1; } a { color: #38BDF8; }
-  </style>
+  <meta name="theme-color" content="#0B1220">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<main>
+<main class="doc">
   <h1>Verioax privacy policy</h1>
-  <p>Last updated: 16 November 2026. Verioax is published by Shaurya Shah.</p>
+  <p>Last updated: 2 December 2026. Verioax is published by Shaurya Shah.</p>
 
   <h2>What Verioax does</h2>
   <p>Verioax checks messages, links, documents and Android apps that you submit for signs of scams, and removes personal data from them.</p>
 
   <h2>What we store</h2>
   <ul>
-    <li><b>Your account:</b> username, email address and a securely hashed password (never the password itself).</li>
-    <li><b>Your scan history:</b> the <i>redacted</i> version of what you scanned and the result. Personal data such as phone numbers,
-        account numbers and names is removed before anything is stored. The original text is never stored.</li>
+    <li><b>Your account:</b> username, email address and a securely hashed password (salted scrypt - never the password itself).</li>
+    <li><b>Your sign-in sessions:</b> a random session identifier, when the session started and when you were last active. A session ends
+        when you sign out, after 60 minutes without activity, after 12 hours at most, when you change your password, or if the account is
+        suspended.</li>
+    <li><b>Your scan history:</b> the <i>redacted</i> version of what you scanned and the result. Personal data such as card numbers,
+        CVVs, OTPs, phone numbers, account numbers and names is removed before anything is stored. The original text is never stored.
+        Scans are kept for 30 days by default, and you can delete them at any time.</li>
     <li><b>Android apps:</b> only the app's fingerprint (SHA-256) and the analysis report. The app file itself is never stored,
         installed, run or shared.</li>
-    <li><b>Feedback</b> you choose to send to the moderators.</li>
-    <li><b>Activity records</b> for moderators: when you signed in, ran a scan (type and result only) or sent feedback.
+    <li><b>Feedback</b> you choose to send to the moderator (personal data in it is redacted before it is stored).</li>
+    <li><b>Activity records</b> for the moderator: when you signed in, ran a scan (type and result only) or sent feedback.
         These never contain what you scanned.</li>
+  </ul>
+
+  <h2>Cookies and storage on your device</h2>
+  <ul>
+    <li>If - and only if - you tick <b>"Keep me signed in on this device"</b>, Verioax sets one cookie, <code>__Host-vx_session</code>. It
+        holds a random identifier, not your password. It is <i>HttpOnly</i> (no web page or script can read it) and only ever sent to the
+        Verioax server. It stops working after 60 minutes without activity or 12 hours at most, is replaced each time it is used, and is
+        deleted when you sign out. In the installed app it is a <i>partitioned</i> cookie that works only inside the app.</li>
+    <li>This app window keeps a copy of its own small files (this page, its icons and scripts) so it can open quickly or show an
+        offline notice. It never stores what you scan, your account details or your sessions.</li>
+    <li>Verioax uses no advertising or tracking cookies. The hosting provider may use technical cookies needed to run the app.</li>
   </ul>
 
   <h2>What is sent to other services</h2>
   <p>When online checks are switched on, a link you scan may be looked up with threat-intelligence services (for example
      Google Safe Browsing or VirusTotal) and visited by our server in a protected way. Personal data is removed from the link
-     first where possible. Messages, documents and app files are not sent to these services.</p>
+     first; a link with personal data in its path is not visited at all. Messages, documents and app files are not sent to these services.</p>
 
   <h2>What we never do</h2>
   <p>We don't sell or share your data for advertising, and we don't use it to train AI models.</p>
 
   <h2>Your choices</h2>
-  <p>You can delete scans from your history at any time. To delete your account, contact us at the address below.</p>
+  <p>You can delete your scans from your history at any time, sign out on all devices from <i>My account</i>, and change your
+     password. To delete your account, contact us at the address below.</p>
 
   <h2>Children</h2>
   <p>Verioax is not intended for children under 13.</p>
 
   <h2>Contact</h2>
-  <!-- CHANGE THIS to an email address you want to show publicly -->
   <p>Questions or deletion requests: <a href="mailto:shaurya567chess@gmail.com">shaurya567chess@gmail.com</a></p>
 </main>
 </body>
