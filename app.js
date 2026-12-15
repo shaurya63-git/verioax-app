@@ -56,8 +56,9 @@
       setInterval(function () { reg.update(); }, 60 * 60 * 1000);
     }).catch(function () { /* the app works without the service worker */ });
     var refreshed = false;
+    var hadController = !!navigator.serviceWorker.controller;      // false on the very first visit: installing isn't an update
     navigator.serviceWorker.addEventListener("controllerchange", function () {
-      if (refreshed) { return; }
+      if (refreshed || !hadController) { return; }
       refreshed = true;
       if (!document.body.classList.contains("app-ready")) { location.reload(); }   // nothing in use yet: reload straight away
       else { banner.hidden = false; }                                                // don't interrupt someone mid-scan

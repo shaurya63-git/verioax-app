@@ -8,7 +8,7 @@
 // Updates: every page start checks for a new sw.js (registered with updateViaCache: "none"); a new version installs, takes over
 // at once (skipWaiting + clients.claim) and removes the old cache. Pages are served network-first, so a fresh copy is used
 // whenever the network is available.
-const VERSION = "2026-12-02";
+const VERSION = "2026-12-15";
 const CACHE = `verioax-shell-${VERSION}`;
 const SHELL = ["./", "index.html", "app.js", "styles.css", "offline.html", "privacy.html", "manifest.json", "icons/icon-192.png", "icons/icon-512.png"];
 

@@ -4,8 +4,17 @@
 html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 a { color: var(--link); }
 
-/* the app fills the window exactly - dvh follows mobile browser toolbars, 100% is the fallback */
-.app-frame { position: fixed; inset: 0; width: 100%; height: 100%; height: 100dvh; border: 0; display: block; background: var(--bg); }
+/* The app fills the window. Streamlit Community Cloud's embed page draws a thin light edge around the app and a
+   "Built with Streamlit / Fullscreen" bar along its bottom, and neither can be switched off from the address. So the frame
+   is drawn a little larger than the window - --crop-edge past the top, left and right, --crop-bottom past the bottom - and
+   the window clips it: both fall outside the visible area, and nothing of the app itself is covered (unlike an overlay).
+   Adjust the two values if a sliver of either still shows. dvh follows mobile browser toolbars; 100% is the fallback. */
+:root { --crop-edge: 3px; --crop-bottom: 40px; }
+html:has(.app-frame), html:has(.app-frame) body { overflow: hidden; }
+.app-frame { position: fixed; top: calc(-1 * var(--crop-edge)); left: calc(-1 * var(--crop-edge));
+  width: calc(100% + 2 * var(--crop-edge));
+  height: calc(100% + var(--crop-edge) + var(--crop-bottom)); height: calc(100dvh + var(--crop-edge) + var(--crop-bottom));
+  border: 0; outline: none; display: block; background: var(--bg); }
 
 /* loading / waking-up / offline screen, shown until the app has loaded */
 .status { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; background: var(--bg); z-index: 2;
